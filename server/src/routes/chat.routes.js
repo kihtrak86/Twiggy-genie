@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { handleCreateConversation, handleDeleteConversation, handleGetConversation, handleListConversations, handleSendMessageStream, handleSendMessageSync, } from '../controllers/chat.controller.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
+export const chatRouter = Router();
+chatRouter.use(requireAuth);
+chatRouter.get('/conversations', handleListConversations);
+chatRouter.post('/conversations', handleCreateConversation);
+chatRouter.get('/conversations/:conversationId', handleGetConversation);
+chatRouter.delete('/conversations/:conversationId', handleDeleteConversation);
+chatRouter.post('/conversations/:conversationId/messages', handleSendMessageStream);
+chatRouter.post('/conversations/:conversationId/messages/sync', handleSendMessageSync);

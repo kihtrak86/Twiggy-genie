@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { handleAddToCart, handleClearCart, handleRemoveCartItem, handleUpdateCartItem, handleViewCart, } from '../controllers/cart.controller.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
+export const cartRouter = Router();
+cartRouter.use(requireAuth);
+cartRouter.get('/', handleViewCart);
+cartRouter.post('/items', handleAddToCart);
+cartRouter.patch('/items/:dishId', handleUpdateCartItem);
+cartRouter.delete('/items/:dishId', handleRemoveCartItem);
+cartRouter.delete('/', handleClearCart);

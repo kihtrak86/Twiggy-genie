@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { handleAddAddress, handleDeleteAddress, handleGetProfile, handleListAddresses, handleLogin, handleSignup, handleUpdateProfile, } from '../controllers/auth.controller.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
+export const authRouter = Router();
+authRouter.post('/signup', handleSignup);
+authRouter.post('/login', handleLogin);
+authRouter.get('/me', requireAuth, handleGetProfile);
+authRouter.patch('/me', requireAuth, handleUpdateProfile);
+authRouter.get('/addresses', requireAuth, handleListAddresses);
+authRouter.post('/addresses', requireAuth, handleAddAddress);
+authRouter.delete('/addresses/:addressId', requireAuth, handleDeleteAddress);

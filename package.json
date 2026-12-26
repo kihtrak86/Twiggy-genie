@@ -1,0 +1,17 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie \u2014 Order food from any AI assistant over MCP",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "build:server": "npm --prefix server run build",
+    "start:server": "npm --prefix server run start",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "import:dataset": "npm --prefix server run import:dataset",
+    "test:server": "npm --prefix server run test",
+    "eval": "npm --prefix server run eval --"
+  },
+  "type": "module"
+}

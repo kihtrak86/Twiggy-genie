@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { handleCancelOrder, handleListOrders, handlePlaceOrder, handlePreviewOrder, handleStreamOrderStatus, handleTrackOrder, } from '../controllers/order.controller.js';
+import { requireAuth } from '../middleware/auth.middleware.js';
+export const orderRouter = Router();
+orderRouter.use(requireAuth);
+orderRouter.post('/preview', handlePreviewOrder);
+orderRouter.post('/', handlePlaceOrder);
+orderRouter.get('/', handleListOrders);
+orderRouter.get('/:orderId/stream', handleStreamOrderStatus);
+orderRouter.get('/:orderId', handleTrackOrder);
+orderRouter.post('/:orderId/cancel', handleCancelOrder);
