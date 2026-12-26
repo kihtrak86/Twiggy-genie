@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthScreen } from './components/AuthScreen';
 import { HomePage } from './components/HomePage';
 import { ChatPanel } from './components/ChatPanel';
@@ -284,5 +285,7 @@ export const App = () => {
       <ChatPanel cart={cart} user={user} messages={messages} hasPastOrders={orders.some((o) => o.status !== 'CANCELLED')} isStreaming={isStreaming} onSendMessage={handleSendMessage} onConfirmPreview={handleConfirmPreview}/>
 
       <RightPanel cart={cart} orders={orders} onUpdateQty={handleUpdateQty} onClearCart={handleClearCart} onPreviewViaChat={() => void handleSendMessage('Please preview my current cart order.')} onRefreshOrders={() => refreshCartAndOrders(token)} onCancelOrder={handleCancelOrder} busy={isStreaming}/>
+      
+      <Analytics />
     </div>);
 };
